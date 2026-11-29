@@ -10,6 +10,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.wilink.net.*
 import kotlinx.coroutines.Job
@@ -77,4 +78,3 @@ fun NetDialog(n: Net, root: RootShell, attacks: NetAttacks, onClose: () -> Unit)
 }
 
 private fun Modifier.clickableClose(b: () -> Unit) = this.clickable { b() }
-    this.then(androidx.compose.foundation.clickable { b() })
